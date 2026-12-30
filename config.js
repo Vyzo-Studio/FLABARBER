@@ -1,8 +1,8 @@
 const SUPABASE_URL =
-  "https://ueqfokfnjsjgocotvdae.supabase.co";
+  "https://demo.invalid";
 
 const SUPABASE_PUBLIC_KEY =
-  "sb_publishable_YqWCSylIzOdQcxuJFpE9dQ_3mVV4oji";
+  "demo";
 
 function showStartupError(message) {
   console.error(message);
@@ -25,7 +25,7 @@ function showStartupError(message) {
 function storageWorks(storage) {
   if (!storage) return false;
 
-  const testKey = "__gng_barbearia_storage_test__";
+  const testKey = "__flabarber_barbearia_storage_test__";
 
   try {
     storage.setItem(testKey, "1");
@@ -60,7 +60,7 @@ function createMemoryStorage() {
 function resolveAuthStorage() {
   // Eliminar a sessão persistente da versão anterior deste painel.
   try {
-    window.localStorage.removeItem("sb-ueqfokfnjsjgocotvdae-auth-token");
+    window.localStorage.removeItem("flabarber-demo-legacy-token");
   } catch (error) {
   }
 
@@ -88,7 +88,7 @@ function normalizeAdminEmail(email) {
 }
 
 function isConfiguredAdminEmail(email) {
-  // Authorization is verified server-side by the is_gng_admin() RPC.
+  // Authorization is verified server-side by the is_flabarber_admin() RPC.
   // Never embed the authorized account identity in the public JavaScript bundle.
   const normalized = normalizeAdminEmail(email);
   return normalized.length <= 254 &&
@@ -124,25 +124,25 @@ async function loadAdminModules() {
   try {
     await loadScriptOnce({
       src: "admin-barbers.js?v=1.5",
-      dataAttribute: "data-gng-admin-barbers",
+      dataAttribute: "data-flabarber-admin-barbers",
       errorMessage: "Não foi possível carregar o módulo de barbeiros."
     });
 
     await loadScriptOnce({
       src: "admin-notifications.js?v=3.2",
-      dataAttribute: "data-gng-admin-notifications",
+      dataAttribute: "data-flabarber-admin-notifications",
       errorMessage: "Não foi possível carregar o sistema de notificações."
     });
 
     await loadScriptOnce({
       src: "admin-business.js?v=1.6",
-      dataAttribute: "data-gng-admin-business",
+      dataAttribute: "data-flabarber-admin-business",
       errorMessage: "Não foi possível carregar os módulos de relatórios e personalização."
     });
 
     await loadScriptOnce({
       src: "admin-manual-payment.js?v=1.0",
-      dataAttribute: "data-gng-admin-manual-payment",
+      dataAttribute: "data-flabarber-admin-manual-payment",
       errorMessage: "Não foi possível carregar o registro financeiro de agendamentos manuais."
     });
   } catch (error) {
@@ -170,15 +170,15 @@ function scheduleAdminModules() {
   loadAdminModules();
 }
 
-window.GNG_CONFIG = {
+window.FLABARBER_CONFIG = {
   supabaseUrl: SUPABASE_URL,
   publicKey: SUPABASE_PUBLIC_KEY,
   businessTimezone: "America/Sao_Paulo",
-  businessName: "GNG Barbearia",
-  whatsapp: "5561994075539"
+  businessName: "FlaBarber",
+  whatsapp: "5500900000000"
 };
 
-window.GNG_isConfiguredAdminEmail = isConfiguredAdminEmail;
+window.FLABARBER_isConfiguredAdminEmail = isConfiguredAdminEmail;
 
 if (!SUPABASE_URL || SUPABASE_URL === "COLE_AQUI_A_PROJECT_URL") {
   window.supabaseClient = null;
@@ -194,7 +194,7 @@ if (!SUPABASE_URL || SUPABASE_URL === "COLE_AQUI_A_PROJECT_URL") {
   }
 } else {
   const authStorage = resolveAuthStorage();
-  window.GNG_AUTH_STORAGE_MODE = authStorage.mode;
+  window.FLABARBER_AUTH_STORAGE_MODE = authStorage.mode;
 
   try {
     window.supabaseClient = window.supabase.createClient(

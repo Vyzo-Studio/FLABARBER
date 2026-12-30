@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://ueqfokfnjsjgocotvdae.supabase.co wss://ueqfokfnjsjgocotvdae.supabase.co; img-src 'self' data: blob: https:; frame-src https://www.google.com; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data: blob: https://images.unsplash.com">
 
   <meta
     name="viewport"
@@ -17,7 +17,7 @@
 
   <meta
     name="theme-color"
-    content="#17243a"
+    content="#120f0f"
   >
 
   <meta
@@ -46,7 +46,7 @@
   >
 
   <title>
-    Painel Administrativo | GNG Barbearia
+    Painel Administrativo | FlaBarber
   </title>
 
   <script src="theme.js?v=1.0"></script>
@@ -54,12 +54,12 @@
   <link
     rel="icon"
     type="image/jpeg"
-    href="assets/logo-gng.jpg"
+    href="assets/favicon.png"
   >
 
   <link
     rel="apple-touch-icon"
-    href="assets/logo-gng.jpg"
+    href="assets/favicon.png"
   >
 
   <link
@@ -80,13 +80,7 @@
   >
 
   <link
-    rel="preconnect"
-    href="https://ueqfokfnjsjgocotvdae.supabase.co"
-    crossorigin
-  >
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
 
@@ -100,6 +94,7 @@
     href="theme.css?v=2.6"
   >
   <link rel="stylesheet" href="admin-manual-payment.css?v=1.0">
+  <link rel="stylesheet" href="experience.css?v=2">
 </head>
 
 <body>
@@ -118,8 +113,8 @@
           <div class="login-logo-box">
 
             <img
-              src="assets/gng-logo-header-dark.svg"
-              alt="GNG Barbearia"
+              src="assets/logo-flabarber-claro.png"
+              alt="FlaBarber"
               width="140"
               height="91"
             >
@@ -132,7 +127,7 @@
 
           <h1>
             PAINEL
-            <b>GNG BARBEARIA</b>
+            <b>FLABARBER</b>
           </h1>
 
           <p>
@@ -191,97 +186,16 @@
         <div class="login-card">
 
           <div class="login-card-head">
-
-            <span>
-              ADMINISTRAÇÃO
-            </span>
-
-            <h2>
-              Entrar no painel
-            </h2>
-
-            <p>
-              Utilize sua conta administrativa autorizada.
-            </p>
-
+            <span>DEMONSTRAÇÃO</span>
+            <h2>Explorar o painel</h2>
+            <p>Sem senha. Os dados são fictícios e ficam só neste navegador.</p>
           </div>
 
-          <form
-            class="login-form"
-            id="admin-login-form"
-          >
-
-            <div class="admin-field">
-
-              <label for="admin-email">
-                E-mail
-              </label>
-
-              <input
-                id="admin-email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                autocapitalize="none"
-                autocorrect="off"
-                spellcheck="false"
-                inputmode="email"
-                placeholder="seu-email@exemplo.com"
-                required
-              >
-
-            </div>
-
-            <div class="admin-field">
-
-              <label for="admin-password">
-                Senha
-              </label>
-
-              <div class="password-field">
-
-                <input
-                  id="admin-password"
-                  name="password"
-                  type="password"
-                  autocomplete="current-password"
-                  autocapitalize="none"
-                  autocorrect="off"
-                  spellcheck="false"
-                  placeholder="Digite sua senha"
-                  required
-                >
-
-                <button
-                  class="password-toggle"
-                  id="password-toggle"
-                  type="button"
-                  aria-label="Mostrar senha"
-                >
-                  MOSTRAR
-                </button>
-
-              </div>
-
-            </div>
-
-            <div
-              class="admin-message"
-              id="login-message"
-              hidden
-              role="status"
-              aria-live="polite"
-            ></div>
-
-            <button
-              class="admin-primary-button"
-              id="admin-login-button"
-              type="submit"
-            >
-              ENTRAR NO PAINEL
-            </button>
-
-          </form>
+          <div class="login-form" id="admin-login-form">
+            <div class="admin-message" id="login-message" hidden role="status" aria-live="polite"></div>
+            <button class="admin-primary-button" type="button" data-demo-enter>ENTRAR COMO VISITANTE</button>
+            <button class="admin-secondary-button" type="button" data-demo-reset>Restaurar dados de exemplo</button>
+          </div>
 
           <a
             class="back-site-link"
@@ -309,8 +223,8 @@
           <div class="admin-header-brand">
 
             <img
-              src="assets/gng-logo-header-dark.svg"
-              alt="GNG Barbearia"
+              src="assets/logo-flabarber-horizontal.png"
+              alt="FlaBarber"
               width="76"
               height="49"
             >
@@ -318,7 +232,7 @@
             <div>
 
               <span>
-                GNG BARBEARIA
+                FLABARBER
               </span>
 
               <strong>
@@ -371,7 +285,7 @@
 
             <h1>
               PAINEL
-              <b>GNG BARBEARIA</b>
+              <b>FLABARBER</b>
             </h1>
 
             <p>
@@ -823,7 +737,7 @@
                     id="manual-customer-phone"
                     type="tel"
                     maxlength="20"
-                    placeholder="(61) 99999-9999"
+                    placeholder="(00) 00000-0000"
                     autocomplete="tel"
                     inputmode="tel"
                     required
@@ -1998,9 +1912,7 @@
 
   </div>
 
-  <script
-    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"
-  ></script>
+  <script src="demo-backend.js?v=1"></script>
 
   <script src="config.js?v=3.3"></script>
 

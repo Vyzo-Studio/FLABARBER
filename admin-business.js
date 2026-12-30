@@ -1,6 +1,6 @@
 (function () {
-  if (window.GNG_ADMIN_BUSINESS_INSTALLED) return;
-  window.GNG_ADMIN_BUSINESS_INSTALLED = true;
+  if (window.FLABARBER_ADMIN_BUSINESS_INSTALLED) return;
+  window.FLABARBER_ADMIN_BUSINESS_INSTALLED = true;
 
   let businessData = null;
   let reportData = null;
@@ -79,66 +79,66 @@
   }
 
   function injectStyles() {
-    if (document.getElementById("gng-admin-business-styles")) return;
+    if (document.getElementById("flabarber-admin-business-styles")) return;
 
     const style = document.createElement("style");
-    style.id = "gng-admin-business-styles";
+    style.id = "flabarber-admin-business-styles";
     style.textContent = `
       .business-panel-stack{display:grid;gap:18px}
-      .business-card{padding:22px;border:1px solid rgba(34,51,79,.13);border-radius:18px;background:#fff;box-shadow:0 12px 32px rgba(13,23,40,.06)}
+      .business-card{padding:22px;border:1px solid rgba(22, 17, 17,.13);border-radius:18px;background:#ffffff;box-shadow:0 12px 32px rgba(18, 15, 15,.06)}
       .business-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
-      .business-card-head span,.business-kicker{color:#6d7e99;font-size:.72rem;font-weight:800;letter-spacing:.1em}
-      .business-card-head h3{margin:3px 0 0;color:#0d1728;font-family:"Bebas Neue",sans-serif;font-size:2rem;font-weight:400}
-      .business-card-head p{max-width:500px;margin:0;color:#6b778a;font-size:.88rem}
+      .business-card-head span,.business-kicker{color:#836a67;font-size:.72rem;font-weight:800;letter-spacing:.1em}
+      .business-card-head h3{margin:3px 0 0;color:#120f0f;font-family:"Big Shoulders Display",sans-serif;font-size:2rem;font-weight:400}
+      .business-card-head p{max-width:500px;margin:0;color:#7a6966;font-size:.88rem}
       .business-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
       .business-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
       .business-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-      .business-message{margin-top:12px;padding:11px 13px;border-radius:10px;background:#edf1f5;color:#22334f;font-size:.82rem;font-weight:700}
+      .business-message{margin-top:12px;padding:11px 13px;border-radius:10px;background:#f2ecec;color:#161111;font-size:.82rem;font-weight:700}
       .business-message.is-error{background:#fff0f0;color:#9f2734}
-      .business-message.is-success{background:#edf8f2;color:#1f6f54}
+      .business-message.is-success{background:#f5f0ef;color:#a80e1c}
       .business-tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:18px;padding-bottom:2px;scrollbar-width:none}
       .business-tabs::-webkit-scrollbar{display:none}
-      .business-tab{min-height:42px;padding:0 14px;border:1px solid rgba(34,51,79,.14);border-radius:999px;background:#fff;color:#53627a;font-size:.74rem;font-weight:800;white-space:nowrap}
-      .business-tab.is-active{border-color:#22334f;background:#22334f;color:#fff}
+      .business-tab{min-height:42px;padding:0 14px;border:1px solid rgba(22, 17, 17,.14);border-radius:999px;background:#ffffff;color:#66524f;font-size:.74rem;font-weight:800;white-space:nowrap}
+      .business-tab.is-active{border-color:#161111;background:#161111;color:#ffffff}
       .business-subpanel[hidden]{display:none!important}
       .business-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
       .business-form-grid .wide{grid-column:1/-1}
       .business-weekdays{display:flex;flex-wrap:wrap;gap:8px}
-      .business-weekday{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid rgba(34,51,79,.14);border-radius:10px;background:#f8f9fb;font-size:.76rem;font-weight:700}
-      .business-logo-preview{width:96px;height:96px;object-fit:contain;border:1px solid rgba(34,51,79,.14);border-radius:14px;background:#edf1f5;padding:8px}
+      .business-weekday{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid rgba(22, 17, 17,.14);border-radius:10px;background:#f9f7f7;font-size:.76rem;font-weight:700}
+      .business-logo-preview{width:96px;height:96px;object-fit:contain;border:1px solid rgba(22, 17, 17,.14);border-radius:14px;background:#f2ecec;padding:8px}
       .business-logo-row{display:flex;align-items:center;gap:14px}
       .business-list{display:grid;gap:10px}
-      .business-item{padding:14px;border:1px solid rgba(34,51,79,.13);border-radius:14px;background:#f9fafb}
+      .business-item{padding:14px;border:1px solid rgba(22, 17, 17,.13);border-radius:14px;background:#faf9f9}
       .business-item-grid{display:grid;grid-template-columns:1.2fr 1.4fr .65fr .65fr .45fr;gap:9px;align-items:end}
       .business-item-grid.barber{grid-template-columns:1.2fr 1.6fr .5fr .5fr}
-      .business-item label{display:grid;gap:5px;color:#526078;font-size:.68rem;font-weight:800}
-      .business-item input,.business-item textarea,.business-item select,.business-card input,.business-card textarea,.business-card select{width:100%;min-height:44px;padding:9px 11px;border:1px solid #cbd3de;border-radius:10px;background:#fff;color:#17243a}
+      .business-item label{display:grid;gap:5px;color:#64504d;font-size:.68rem;font-weight:800}
+      .business-item input,.business-item textarea,.business-item select,.business-card input,.business-card textarea,.business-card select{width:100%;min-height:44px;padding:9px 11px;border:1px solid #d6c9c7;border-radius:10px;background:#ffffff;color:#120f0f}
       .business-item textarea,.business-card textarea{min-height:82px;resize:vertical}
       .business-inline-check{display:flex!important;align-items:center;gap:8px;min-height:44px}
       .business-inline-check input{width:auto;min-height:0}
       .business-item-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
-      .business-small-button{min-height:38px;padding:0 12px;border:1px solid rgba(34,51,79,.15);border-radius:9px;background:#fff;color:#22334f;font-size:.7rem;font-weight:800}
-      .business-small-button.primary{border-color:#22334f;background:#22334f;color:#fff}
+      .business-small-button{min-height:38px;padding:0 12px;border:1px solid rgba(22, 17, 17,.15);border-radius:9px;background:#ffffff;color:#161111;font-size:.7rem;font-weight:800}
+      .business-small-button.primary{border-color:#161111;background:#161111;color:#ffffff}
       .business-small-button.danger{border-color:#e6c4c8;color:#a72c39}
       .business-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-      .business-gallery-card{overflow:hidden;border:1px solid rgba(34,51,79,.13);border-radius:14px;background:#fff}
-      .business-gallery-card img{width:100%;height:170px;object-fit:cover;background:#edf1f5}
+      .business-gallery-card{overflow:hidden;border:1px solid rgba(22, 17, 17,.13);border-radius:14px;background:#ffffff}
+      .business-gallery-card img{width:100%;height:170px;object-fit:cover;background:#f2ecec}
       .business-gallery-body{padding:12px}
-      .business-gallery-body strong{display:block;color:#17243a}
-      .business-gallery-body small{display:block;margin-top:3px;color:#718097}
+      .business-gallery-body strong{display:block;color:#120f0f}
+      .business-gallery-body small{display:block;margin-top:3px;color:#846e6a}
       .report-filter{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
       .report-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
       .report-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-      .report-card{padding:16px;border:1px solid rgba(34,51,79,.13);border-radius:14px;background:#fff}
-      .report-card span{display:block;color:#6d7e99;font-size:.66rem;font-weight:800;letter-spacing:.07em}
-      .report-card strong{display:block;margin-top:4px;color:#0d1728;font-family:"Bebas Neue",sans-serif;font-size:2rem;font-weight:400}
-      .report-table-shell{overflow:auto;border:1px solid rgba(34,51,79,.13);border-radius:14px;background:#fff}
+      .report-card{padding:16px;border:1px solid rgba(22, 17, 17,.13);border-radius:14px;background:#ffffff}
+      .report-card span{display:block;color:#836a67;font-size:.66rem;font-weight:800;letter-spacing:.07em}
+      .report-card strong{display:block;margin-top:4px;color:#120f0f;font-family:"Big Shoulders Display",sans-serif;font-size:2rem;font-weight:400}
+      .report-table-shell{overflow:auto;border:1px solid rgba(22, 17, 17,.13);border-radius:14px;background:#ffffff}
       .report-table{width:100%;min-width:860px;border-collapse:collapse}
-      .report-table th,.report-table td{padding:11px 12px;border-bottom:1px solid rgba(34,51,79,.08);text-align:left;font-size:.76rem}
-      .report-table th{background:#eef2f6;color:#40506a;font-size:.66rem;letter-spacing:.06em}
+      .report-table th,.report-table td{padding:11px 12px;border-bottom:1px solid rgba(22, 17, 17,.08);text-align:left;font-size:.76rem}
+      .report-table th{background:#f3eded;color:#543f3c;font-size:.66rem;letter-spacing:.06em}
       .report-negative{color:#b13342;font-weight:800}
-      .report-positive{color:#1f6f54;font-weight:800}
-      .manual-optional-hint{margin:-2px 0 8px;color:#768399;font-size:.7rem}
+      .report-positive{color:#a80e1c;font-weight:800}
+      .manual-optional-hint{margin:-2px 0 8px;color:#87726f;font-size:.7rem}
       @media(max-width:900px){
         .business-grid-2,.business-grid-3,.business-form-grid,.report-summary{grid-template-columns:1fr}
         .business-form-grid .wide{grid-column:auto}
@@ -354,7 +354,7 @@
             </div>
 
             <div class="business-logo-row">
-              <img class="business-logo-preview" id="business-logo-preview" src="assets/logo-gng.jpg" alt="Prévia do logotipo">
+              <img class="business-logo-preview" id="business-logo-preview" src="assets/logo-flabarber.png" alt="Prévia do logotipo">
               <div class="admin-field" style="flex:1">
                 <label for="business-logo-file">Novo logotipo</label>
                 <input id="business-logo-file" type="file" accept="image/png,image/jpeg,image/webp">
@@ -500,7 +500,7 @@
                 <span>NOVA IMAGEM</span>
                 <h3>ADICIONAR À GALERIA</h3>
               </div>
-              <p>As fotos ficam armazenadas no Supabase e podem aparecer no portfólio, interior ou fachada.</p>
+              <p>Nesta demonstração, as fotos ficam só neste navegador e podem aparecer no portfólio, interior ou fachada.</p>
             </div>
             <form id="business-gallery-form">
               <div class="business-form-grid">
@@ -690,7 +690,7 @@
     if (!settings) return;
 
     const start = String(settings.open_time || "09:00").slice(0, 5);
-    const end = String(settings.close_time || "19:30").slice(0, 5);
+    const end = String(settings.close_time || "20:00").slice(0, 5);
     const interval = Number(settings.slot_interval_minutes || 30);
 
     function minutes(value) {
@@ -771,19 +771,19 @@
     };
 
     setValue("business-logo-url", settings.logo_url);
-    setValue("business-primary-color", settings.primary_color || "#22334f");
-    setValue("business-secondary-color", settings.secondary_color || "#0d1728");
-    setValue("business-accent-color", settings.accent_color || "#d97717");
+    setValue("business-primary-color", settings.primary_color || "#161111");
+    setValue("business-secondary-color", settings.secondary_color || "#120f0f");
+    setValue("business-accent-color", settings.accent_color || "#de1526");
     setValue("business-phone", settings.phone_display);
     setValue("business-whatsapp", settings.whatsapp_digits);
     setValue("business-address", settings.address);
     setValue("business-maps-url", settings.maps_url);
     setValue("business-open-time", String(settings.open_time || "09:00").slice(0, 5));
-    setValue("business-close-time", String(settings.close_time || "19:30").slice(0, 5));
+    setValue("business-close-time", String(settings.close_time || "20:00").slice(0, 5));
     setValue("business-slot-interval", settings.slot_interval_minutes || 30);
 
     const preview = document.getElementById("business-logo-preview");
-    if (preview) preview.src = settings.logo_url || "assets/logo-gng.jpg";
+    if (preview) preview.src = settings.logo_url || "assets/logo-flabarber.png";
 
     const openDays = Array.isArray(settings.open_weekdays)
       ? settings.open_weekdays.map(Number)
@@ -1022,7 +1022,7 @@
       "." + extension;
 
     const result = await supabaseClient.storage
-      .from("gng-media")
+      .from("flabarber-media")
       .upload(path, file, {
         cacheControl: "3600",
         upsert: false,
@@ -1032,7 +1032,7 @@
     if (result.error) throw result.error;
 
     const publicUrl = supabaseClient.storage
-      .from("gng-media")
+      .from("flabarber-media")
       .getPublicUrl(path);
 
     return {
@@ -1146,7 +1146,7 @@
       setBusinessMessage(message, "Profissional salvo com sucesso.", "success");
       await loadBusinessData();
 
-      if (typeof window.GNG_BARBERS_ENHANCEMENT_INSTALLED !== "undefined") {
+      if (typeof window.FLABARBER_BARBERS_ENHANCEMENT_INSTALLED !== "undefined") {
         window.location.reload();
       }
     } catch (error) {
@@ -1236,7 +1236,7 @@
 
       if (item.storage_path) {
         const removeResult = await supabaseClient.storage
-          .from("gng-media")
+          .from("flabarber-media")
           .remove([item.storage_path]);
 
         if (removeResult.error) {
@@ -1525,7 +1525,7 @@
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "gng-relatorio-" + (reportData.start_date || "inicio") + "-a-" + (reportData.end_date || "fim") + ".csv";
+    link.download = "flabarber-relatorio-" + (reportData.start_date || "inicio") + "-a-" + (reportData.end_date || "fim") + ".csv";
     document.body.appendChild(link);
     link.click();
     link.remove();

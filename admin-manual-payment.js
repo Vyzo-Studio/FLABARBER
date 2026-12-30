@@ -1,11 +1,11 @@
 (function () {
   "use strict";
-  if (window.GNG_MANUAL_PAYMENT_UI_INSTALLED) return;
-  window.GNG_MANUAL_PAYMENT_UI_INSTALLED = true;
+  if (window.FLABARBER_MANUAL_PAYMENT_UI_INSTALLED) return;
+  window.FLABARBER_MANUAL_PAYMENT_UI_INSTALLED = true;
 
   const methods = ["cash", "pix", "debit", "credit"];
   const labels = {cash:"Dinheiro",pix:"Pix",debit:"Débito",credit:"Crédito"};
-  const draftKey = "gng_manual_payment_operation_v1";
+  const draftKey = "flabarber_manual_payment_operation_v1";
   let root = null;
   let secondEdited = false;
 
@@ -239,7 +239,7 @@
     if(setup()) return;
     if(++attempts<90) window.setTimeout(init,120);
   }
-  window.GNG_MANUAL_PAYMENTS={collect,reset,requestId,paint};
+  window.FLABARBER_MANUAL_PAYMENTS={collect,reset,requestId,paint};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
   else init();
 })();

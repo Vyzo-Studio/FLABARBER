@@ -1,6 +1,6 @@
 (function () {
-  if (window.GNG_SITE_DATA_INSTALLED) return;
-  window.GNG_SITE_DATA_INSTALLED = true;
+  if (window.FLABARBER_SITE_DATA_INSTALLED) return;
+  window.FLABARBER_SITE_DATA_INSTALLED = true;
 
   function escapeHtml(value) {
     return String(value == null ? "" : value)
@@ -33,18 +33,18 @@
   }
 
   function injectStyles() {
-    if (document.getElementById("gng-site-data-styles")) return;
+    if (document.getElementById("flabarber-site-data-styles")) return;
     const style = document.createElement("style");
-    style.id = "gng-site-data-styles";
+    style.id = "flabarber-site-data-styles";
     style.textContent = `
       .service-name-wrap{display:grid;gap:2px}
       .service-name-wrap strong{color:var(--navy-deep);font-size:1rem}
       .service-description{color:var(--muted);font-size:.76rem;font-weight:500;line-height:1.35}
-      .gng-empty-message{grid-column:1/-1;max-width:100%;margin:10px 0;
+      .flabarber-empty-message{grid-column:1/-1;max-width:100%;margin:10px 0;
         padding:20px 22px;border:1px dashed var(--line);border-radius:12px;
         color:var(--text);background:var(--white);line-height:1.5;text-align:center}
-      html[data-theme="dark"] .gng-empty-message{background:#203651;color:#f4f8ff;border-color:#6983a1}
-      .price-table .gng-empty-message{display:table-cell;text-align:left}
+      html[data-theme="dark"] .flabarber-empty-message{background:#161111;color:#f6f1f0;border-color:#886763}
+      .price-table .flabarber-empty-message{display:table-cell;text-align:left}
 
       @media(max-width:680px){
         .service-name-wrap strong{font-size:.84rem}
@@ -88,11 +88,15 @@
     syncBrandPalette();
   }
 
-  window.addEventListener("gng:theme-change", syncBrandPalette);
+  window.addEventListener("flabarber:theme-change", syncBrandPalette);
 
   function applyLogo(settings) {
     if (!settings.logo_url) return;
-    document.querySelectorAll('img[src*="logo-gng"]').forEach(function (image) {
+    // o cabeçalho usa o lockup horizontal enquanto a logo for a padrão
+    const selector = settings.logo_url === "assets/logo-flabarber.png"
+      ? 'img[src$="logo-flabarber.png"]'
+      : 'img[src$="logo-flabarber.png"], img[src$="logo-flabarber-horizontal.png"]';
+    document.querySelectorAll(selector).forEach(function (image) {
       image.src = settings.logo_url;
     });
   }
@@ -107,9 +111,9 @@
     const texts = settings.site_texts || {};
     const heroHeading = document.querySelector(".hero h1");
     if (heroHeading) {
-      heroHeading.textContent = texts.hero_title || "PRESENÇA";
+      heroHeading.textContent = texts.hero_title || "NA RÉGUA";
       const subtitle = document.createElement("span");
-      subtitle.textContent = texts.hero_subtitle || "COMEÇA NO CUIDADO.";
+      subtitle.textContent = texts.hero_subtitle || "E NA RAÇA.";
       heroHeading.appendChild(subtitle);
     }
     setText(".hero-lead", texts.hero_lead);
@@ -128,7 +132,7 @@
 
   function weekdayLabel(days) {
     const list = Array.isArray(days) ? days.map(Number).sort() : [1,2,3,4,5,6,7];
-    const locale = window.GNG_I18N?.getLocale?.() || "pt-BR";
+    const locale = window.FLABARBER_I18N?.getLocale?.() || "pt-BR";
     const range = {
       "pt-BR":"Segunda a sábado", en:"Monday to Saturday",
       es:"De lunes a sábado", ja:"月曜〜土曜", de:"Montag bis Samstag"
@@ -148,8 +152,8 @@
   }
 
   function applyContactAndSchedule(settings) {
-    const phoneDisplay = settings.phone_display || "(61) 99407-5539";
-    const whatsapp = normalizeDigits(settings.whatsapp_digits || "5561994075539");
+    const phoneDisplay = settings.phone_display || "(00) 90000-0000";
+    const whatsapp = normalizeDigits(settings.whatsapp_digits || "5500900000000");
 
     document.querySelectorAll(".important-number").forEach(function (element) {
       element.textContent = phoneDisplay;
@@ -169,11 +173,11 @@
       }
     });
 
-    const locale = window.GNG_I18N?.getLocale?.() || "pt-BR";
+    const locale = window.FLABARBER_I18N?.getLocale?.() || "pt-BR";
     const connectors = {"pt-BR":"às",en:"to",es:"a",ja:"〜",de:"bis"};
     const timeWord = connectors[locale] || "às";
     const scheduleLabel = weekdayLabel(settings.open_weekdays) + " • " +
-      (settings.open_time || "09:00") + " " + timeWord + " " + (settings.close_time || "19:30");
+      (settings.open_time || "09:00") + " " + timeWord + " " + (settings.close_time || "20:00");
 
     const quickInfo = document.querySelector(".quick-info > div:last-child");
 
@@ -193,7 +197,7 @@
       };
       bookingHeading.textContent=(prefix[locale]||prefix["pt-BR"]) +
         (settings.open_time||"09:00") + (locale==="ja"?"〜":" "+(locale==="en"?"and":locale==="de"?"und":locale==="es"?"y":"e")+" ") +
-        (settings.close_time||"19:30") + ".";
+        (settings.close_time||"20:00") + ".";
     }
 
     if (settings.address) setText(".address", settings.address);
@@ -210,12 +214,12 @@
     if (iframe && settings.address) {
       iframe.dataset.mapSrc = "https://www.google.com/maps?q=" +
         encodeURIComponent(settings.address) + "&output=embed";
-      if (window.GNG_MAP_ALLOWED === true) {
+      if (window.FLABARBER_MAP_ALLOWED === true) {
         iframe.setAttribute("src", iframe.dataset.mapSrc);
       }
     }
 
-    window.GNG_RUNTIME_CONFIG = Object.assign({}, window.GNG_RUNTIME_CONFIG || {}, settings, {
+    window.FLABARBER_RUNTIME_CONFIG = Object.assign({}, window.FLABARBER_RUNTIME_CONFIG || {}, settings, {
       whatsapp_digits: whatsapp
     });
 
@@ -281,7 +285,7 @@
     if (tbody) {
       tbody.innerHTML = services.length
         ? services.map(buildServiceRow).join("")
-        : '<tr><td colspan="4" class="gng-empty-message" role="status">Nenhum serviço disponível no momento.</td></tr>';
+        : '<tr><td colspan="4" class="flabarber-empty-message" role="status">Nenhum serviço disponível no momento.</td></tr>';
       const rows = services.length ? Array.from(tbody.querySelectorAll("tr")) : [];
       setupDynamicServiceToggle(rows);
 
@@ -339,15 +343,15 @@
       return `
         <figure class="portfolio-photo ${index === 0 ? "portfolio-large" : ""}">
           <img src="${escapeHtml(item.image_url)}"
-               alt="${escapeHtml(item.alt_text || item.caption || "Trabalho GNG Barbearia")}"
+               alt="${escapeHtml(item.alt_text || item.caption || "Trabalho FlaBarber")}"
                loading="lazy" decoding="async">
           <figcaption>
             <span>${String(index + 1).padStart(2, "0")}</span>
-            <strong>${escapeHtml(item.caption || "Trabalho GNG")}</strong>
+            <strong>${escapeHtml(item.caption || "Trabalho FLABARBER")}</strong>
           </figcaption>
         </figure>
       `;
-    }).join("") : '<p class="gng-empty-message portfolio-empty" role="status">Nenhuma foto de cortes disponível no momento.</p>') + noteHtml;
+    }).join("") : '<p class="flabarber-empty-message portfolio-empty" role="status">Nenhuma foto de cortes disponível no momento.</p>') + noteHtml;
   }
 
   function applySpaceGallery(gallery) {
@@ -363,22 +367,22 @@
       return `
         <figure class="space-card">
           <img src="${escapeHtml(item.image_url)}"
-               alt="${escapeHtml(item.alt_text || item.caption || label + " da GNG Barbearia")}"
+               alt="${escapeHtml(item.alt_text || item.caption || label + " da FlaBarber")}"
                loading="lazy" decoding="async">
           <figcaption>
             <span>${label}</span>
-            <strong>${escapeHtml(item.caption || (item.kind === "interior" ? "Espaço interno da GNG" : "Fachada da GNG"))}</strong>
+            <strong>${escapeHtml(item.caption || (item.kind === "interior" ? "Espaço interno da FLABARBER" : "Fachada da FLABARBER"))}</strong>
           </figcaption>
         </figure>
       `;
-    }).join("") : '<p class="gng-empty-message space-empty" role="status">Nenhuma foto do espaço disponível no momento.</p>';
+    }).join("") : '<p class="flabarber-empty-message space-empty" role="status">Nenhuma foto do espaço disponível no momento.</p>';
   }
 
   async function initialize() {
     injectStyles();
 
     if (typeof supabaseRpc !== "function") {
-      console.error("GNG: RPC pública indisponível para carregar configuração.");
+      console.error("FLABARBER: RPC pública indisponível para carregar configuração.");
       return;
     }
 
@@ -387,7 +391,7 @@
       if (!data || typeof data !== "object") return;
 
       const settings = data.settings || {};
-      window.GNG_RUNTIME_CONFIG = Object.assign({}, window.GNG_RUNTIME_CONFIG || {}, settings);
+      window.FLABARBER_RUNTIME_CONFIG = Object.assign({}, window.FLABARBER_RUNTIME_CONFIG || {}, settings);
 
       applyTheme(settings);
       applyLogo(settings);
@@ -401,14 +405,14 @@
         applySpaceGallery(data.gallery);
       }
 
-      window.dispatchEvent(new CustomEvent("gng:site-data-ready", { detail: data }));
+      window.dispatchEvent(new CustomEvent("flabarber:site-data-ready", { detail: data }));
     } catch (error) {
-      console.error("GNG: não foi possível carregar a configuração dinâmica.", error);
+      console.error("FLABARBER: não foi possível carregar a configuração dinâmica.", error);
     }
   }
 
-  window.addEventListener("gng:locale-changed", function () {
-    if(window.GNG_RUNTIME_CONFIG)applyContactAndSchedule(window.GNG_RUNTIME_CONFIG);
+  window.addEventListener("flabarber:locale-changed", function () {
+    if(window.FLABARBER_RUNTIME_CONFIG)applyContactAndSchedule(window.FLABARBER_RUNTIME_CONFIG);
   });
 
   if (document.readyState === "loading") {

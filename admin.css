@@ -1,30 +1,30 @@
 :root {
-  --navy: #22334f;
-  --navy-dark: #17243a;
-  --navy-deep: #0d1728;
-  --navy-light: #354b6e;
-  --steel: #7f8ea5;
-  --steel-light: #dfe5ed;
-  --bone: #f4f1eb;
-  --ice: #edf1f5;
+  --navy: #161111;
+  --navy-dark: #120f0f;
+  --navy-deep: #120f0f;
+  --navy-light: #a80e1c;
+  --steel: #927976;
+  --steel-light: #e6dddc;
+  --bone: #f3f1ee;
+  --ice: #f2ecec;
   --white: #ffffff;
-  --ink: #101827;
-  --text: #253147;
-  --muted: #657287;
-  --orange: #d97717;
-  --orange-soft: #fff1e3;
-  --green: #187356;
-  --green-soft: #e9f7f1;
+  --ink: #120f0f;
+  --text: #161111;
+  --muted: #766361;
+  --orange: #de1526;
+  --orange-soft: #f9f2e7;
+  --green: #a80e1c;
+  --green-soft: #f3edec;
   --red: #ba3d48;
   --red-soft: #fff0f1;
-  --yellow: #a56a0a;
+  --yellow: #b91220;
   --yellow-soft: #fff7df;
-  --blue-soft: #edf3fb;
-  --line: rgba(34, 51, 79, 0.14);
+  --blue-soft: #f2ebea;
+  --line: rgba(22, 17, 17, 0.14);
   --line-dark: rgba(255, 255, 255, 0.1);
-  --shadow-sm: 0 8px 24px rgba(13, 23, 40, 0.08);
-  --shadow: 0 18px 50px rgba(13, 23, 40, 0.12);
-  --shadow-lg: 0 28px 80px rgba(13, 23, 40, 0.2);
+  --shadow-sm: 0 8px 24px rgba(18, 15, 15, 0.08);
+  --shadow: 0 18px 50px rgba(18, 15, 15, 0.12);
+  --shadow-lg: 0 28px 80px rgba(18, 15, 15, 0.2);
   --radius-sm: 12px;
   --radius: 18px;
   --radius-lg: 24px;
@@ -50,7 +50,7 @@ body {
   background:
     radial-gradient(
       circle at 90% 5%,
-      rgba(53, 75, 110, 0.08),
+      rgba(168, 14, 28, 0.08),
       transparent 30rem
     ),
     var(--ice);
@@ -114,7 +114,7 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 4px solid rgba(53, 75, 110, 0.18);
+  outline: 4px solid rgba(168, 14, 28, 0.18);
   outline-offset: 3px;
 }
 
@@ -133,12 +133,12 @@ textarea:focus-visible {
   background:
     radial-gradient(
       circle at 13% 12%,
-      rgba(127, 142, 165, 0.18),
+      rgba(146, 121, 118, 0.18),
       transparent 25rem
     ),
     radial-gradient(
       circle at 92% 90%,
-      rgba(217, 119, 23, 0.08),
+      rgba(222, 21, 38, 0.08),
       transparent 25rem
     ),
     linear-gradient(
@@ -171,19 +171,19 @@ textarea:focus-visible {
   background:
     linear-gradient(
       145deg,
-      rgba(34, 51, 79, 0.96),
-      rgba(13, 23, 40, 0.99)
+      rgba(22, 17, 17, 0.96),
+      rgba(18, 15, 15, 0.99)
     );
   color: var(--white);
 }
 
 .login-brand-panel::before {
-  content: "GNG";
+  content: "FLABARBER";
   position: absolute;
   right: -34px;
   bottom: -80px;
   color: rgba(255, 255, 255, 0.035);
-  font-family: "Bebas Neue", sans-serif;
+  font-family: "Big Shoulders Display", sans-serif;
   font-size: 18rem;
   line-height: 0.8;
   pointer-events: none;
@@ -204,7 +204,7 @@ textarea:focus-visible {
 }
 
 .login-kicker {
-  color: #b7c4d5;
+  color: #c8b3b0;
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.18em;
@@ -214,7 +214,7 @@ textarea:focus-visible {
   position: relative;
   z-index: 1;
   margin: 12px 0 0;
-  font-family: "Bebas Neue", sans-serif;
+  font-family: "Big Shoulders Display", sans-serif;
   font-size: clamp(4rem, 7vw, 6.8rem);
   font-weight: 400;
   line-height: 0.87;
@@ -223,7 +223,7 @@ textarea:focus-visible {
 
 .login-brand-panel h1 b {
   display: block;
-  color: #a9b9ce;
+  color: #bea4a0;
   font-weight: 400;
 }
 
@@ -232,7 +232,7 @@ textarea:focus-visible {
   z-index: 1;
   max-width: 48ch;
   margin: 24px 0 0;
-  color: #c8d2df;
+  color: #d5c5c3;
   font-size: 1rem;
 }
 
@@ -262,8 +262,8 @@ textarea:focus-visible {
   place-items: center;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.08);
-  color: #d2dbe7;
-  font-family: "Bebas Neue", sans-serif;
+  color: #decfcd;
+  font-family: "Big Shoulders Display", sans-serif;
   font-size: 1.2rem;
 }
 
@@ -279,7 +279,7 @@ textarea:focus-visible {
 
 .login-feature-list small {
   margin-top: 2px;
-  color: #9eacbe;
+  color: #af9a97;
   font-size: 0.78rem;
 }
 
@@ -305,7 +305,7 @@ textarea:focus-visible {
 .login-card-head h2 {
   margin: 8px 0 0;
   color: var(--navy-deep);
-  font-family: "Bebas Neue", sans-serif;
+  font-family: "Big Shoulders Display", sans-serif;
   font-size: 3.6rem;
   font-weight: 400;
   line-height: 1;
@@ -339,7 +339,7 @@ textarea:focus-visible {
 .admin-field textarea {
   min-height: 54px;
   padding: 0 15px;
-  border: 1px solid #cbd3de;
+  border: 1px solid #d6c9c7;
   border-radius: 13px;
   background: var(--white);
   color: var(--ink);
@@ -358,20 +358,20 @@ textarea:focus-visible {
 
 .admin-field input::placeholder,
 .admin-field textarea::placeholder {
-  color: #9ba5b3;
+  color: #a89896;
 }
 
 .admin-field input:hover,
 .admin-field select:hover,
 .admin-field textarea:hover {
-  border-color: #aeb8c6;
+  border-color: #bbaba9;
 }
 
 .admin-field input:focus,
 .admin-field select:focus,
 .admin-field textarea:focus {
   border-color: var(--navy-light);
-  box-shadow: 0 0 0 4px rgba(53, 75, 110, 0.08);
+  box-shadow: 0 0 0 4px rgba(168, 14, 28, 0.08);
 }
 
 .password-field {
@@ -428,7 +428,7 @@ textarea:focus-visible {
 .admin-primary-button {
   background: var(--navy);
   color: var(--white);
-  box-shadow: 0 10px 25px rgba(34, 51, 79, 0.18);
+  box-shadow: 0 10px 25px rgba(22, 17, 17, 0.18);
 }
 
 .admin-primary-button:hover:not(:disabled) {
@@ -441,7 +441,7 @@ textarea:focus-visible {
 }
 
 .admin-secondary-button {
-  border-color: #c7d0dc;
+  border-color: #d3c4c2;
   background: var(--white);
   color: var(--navy-deep);
 }
@@ -477,13 +477,13 @@ textarea:focus-visible {
 }
 
 .is-success {
-  border: 1px solid rgba(24, 115, 86, 0.24);
+  border: 1px solid rgba(168, 14, 28, 0.24);
   background: var(--green-soft);
   color: var(--green);
 }
 
 .is-info {
-  border: 1px solid rgba(34, 51, 79, 0.16);
+  border: 1px solid rgba(22, 17, 17, 0.16);
   background: var(--blue-soft);
   color: var(--navy);
 }
@@ -510,7 +510,7 @@ textarea:focus-visible {
   top: 0;
   z-index: 1000;
   border-bottom: 1px solid var(--line);
-  background: rgba(244, 241, 235, 0.94);
+  background: rgba(243, 241, 238, 0.94);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
@@ -603,7 +603,7 @@ textarea:focus-visible {
 }
 
 .admin-welcome > div > span {
-  color: #b3c1d2;
+  color: #c5afac;
   font-size: 0.73rem;
   font-weight: 800;
   letter-spacing: 0.13em;
@@ -611,21 +611,21 @@ textarea:focus-visible {
 
 .admin-welcome h1 {
   margin: 7px 0 0;
-  font-family: "Bebas Neue", sans-serif;
+  font-family: "Big Shoulders Display", sans-serif;
   font-size: clamp(3.5rem, 6vw, 5.7rem);
   font-weight: 400;
   line-height: 0.9;
 }
 
 .admin-welcome h1 b {
-  color: #b5c2d2;
+  color: #c6b2af;
   font-weight: 400;
 }
 
 .admin-welcome p {
   max-width: 650px;
   margin: 13px 0 0;
-  color: #c5cfdb;
+  color: #d2c3c1;
 }
 
 .admin-refresh-button {
@@ -669,7 +669,7 @@ textarea:focus-visible {
 .admin-stat-card > strong {
   margin-top: 7px;
   color: var(--navy-deep);
-  font-family: "Bebas Neue", sans-serif;
+  font-family: "Big Shoulders Display", sans-serif;
   font-size: 2.8rem;
   font-weight: 400;
   line-height: 1;
@@ -745,7 +745,7 @@ textarea:focus-visible {
 .admin-section-head h2 {
   margin: 4px 0 0;
   color: var(--navy-deep);
-  font-family: "Bebas Neue", sans-serif;
+  font-family: "Big Shoulders Display", sans-serif;
   font-size: 2.9rem;
   font-weight: 400;
   line-height: 1;
@@ -779,7 +779,7 @@ textarea:focus-visible {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
-  background: #f5f7f9;
+  background: #f6f4f4;
 }
 
 .admin-booking-tab {
@@ -864,7 +864,7 @@ textarea:focus-visible {
 .admin-control input {
   min-height: 50px;
   padding: 0 14px;
-  border: 1px solid #cbd3de;
+  border: 1px solid #d6c9c7;
   border-radius: 11px;
   background: var(--white);
   color: var(--navy-deep);
@@ -872,7 +872,7 @@ textarea:focus-visible {
 
 .clear-filters-button,
 .small-refresh-button {
-  border-color: #cbd3de;
+  border-color: #d6c9c7;
   background: var(--white);
   color: var(--navy-deep);
 }
@@ -916,9 +916,9 @@ textarea:focus-visible {
   padding: 28px;
   display: grid;
   place-items: center;
-  border: 1px dashed #bcc6d2;
+  border: 1px dashed #c9bab8;
   border-radius: 15px;
-  background: #f7f8fa;
+  background: #f9f6f6;
   color: var(--muted);
   text-align: center;
   font-size: 0.82rem;
@@ -969,7 +969,7 @@ textarea:focus-visible {
   align-items: center;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: #fafbfc;
+  background: #fbfaf9;
   transition:
     transform 0.18s ease,
     box-shadow 0.18s ease,
@@ -979,7 +979,7 @@ textarea:focus-visible {
 .admin-booking-card:hover,
 .booking-card:hover {
   transform: translateY(-1px);
-  border-color: rgba(34, 51, 79, 0.24);
+  border-color: rgba(22, 17, 17, 0.24);
   box-shadow: var(--shadow-sm);
 }
 
@@ -1030,7 +1030,7 @@ textarea:focus-visible {
 .booking-card-time strong {
   display: block;
   color: var(--navy-deep);
-  font-family: "Bebas Neue", sans-serif;
+  font-family: "Big Shoulders Display", sans-serif;
   font-size: 2.2rem;
   font-weight: 400;
   line-height: 1;
@@ -1090,7 +1090,7 @@ textarea:focus-visible {
 .booking-action-button {
   min-height: 40px;
   padding: 0 12px;
-  border-color: #c9d1dc;
+  border-color: #d4c7c5;
   background: var(--white);
   color: var(--navy-deep);
   font-size: 0.68rem;
@@ -1138,7 +1138,7 @@ textarea:focus-visible {
 .booking-status.is-pending,
 .booking-status-badge.is-pending {
   background: var(--orange-soft);
-  color: #a35d0c;
+  color: #b91220;
 }
 
 .booking-status.is-confirmed,
@@ -1163,7 +1163,7 @@ textarea:focus-visible {
 
 .booking-status.is-expired,
 .booking-status-badge.is-expired {
-  background: #edf0f4;
+  background: #f1ebeb;
   color: var(--steel);
 }
 
@@ -1200,7 +1200,7 @@ textarea:focus-visible {
 .management-card-head h3 {
   margin: 5px 0 0;
   color: var(--navy-deep);
-  font-family: "Bebas Neue", sans-serif;
+  font-family: "Big Shoulders Display", sans-serif;
   font-size: 2.6rem;
   font-weight: 400;
   line-height: 1;
@@ -1258,7 +1258,7 @@ textarea:focus-visible {
   gap: 14px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #f7f8fa;
+  background: #f9f6f6;
 }
 
 .blocked-slot-card strong,
@@ -1353,7 +1353,7 @@ textarea:focus-visible {
 }
 
 .cash-main-info > span {
-  color: #aebacd;
+  color: #bfa9a5;
   font-size: 0.71rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -1362,7 +1362,7 @@ textarea:focus-visible {
 .cash-main-info > strong {
   display: block;
   margin-top: 7px;
-  font-family: "Bebas Neue", sans-serif;
+  font-family: "Big Shoulders Display", sans-serif;
   font-size: 4.1rem;
   font-weight: 400;
   line-height: 1;
@@ -1371,7 +1371,7 @@ textarea:focus-visible {
 .cash-main-info > small {
   display: block;
   margin-top: 7px;
-  color: #bdc8d6;
+  color: #cbbab8;
 }
 
 .cash-main-actions {
@@ -1406,7 +1406,7 @@ textarea:focus-visible {
   padding: 20px;
   border: 1px solid var(--line);
   border-radius: 15px;
-  background: #f8f9fb;
+  background: #f9f7f7;
 }
 
 .cash-summary-card > span {
@@ -1420,7 +1420,7 @@ textarea:focus-visible {
   display: block;
   margin-top: 8px;
   color: var(--navy-deep);
-  font-family: "Bebas Neue", sans-serif;
+  font-family: "Big Shoulders Display", sans-serif;
   font-size: 2.45rem;
   font-weight: 400;
   line-height: 1;
@@ -1449,7 +1449,7 @@ textarea:focus-visible {
 .cash-payment-section-head h3 {
   margin: 4px 0 0;
   color: var(--navy-deep);
-  font-family: "Bebas Neue", sans-serif;
+  font-family: "Big Shoulders Display", sans-serif;
   font-size: 2.3rem;
   font-weight: 400;
 }
@@ -1515,7 +1515,7 @@ textarea:focus-visible {
   display: block;
   margin-top: 18px;
   color: var(--navy-deep);
-  font-family: "Bebas Neue", sans-serif;
+  font-family: "Big Shoulders Display", sans-serif;
   font-size: 2.25rem;
   font-weight: 400;
   line-height: 1;
@@ -1542,7 +1542,7 @@ textarea:focus-visible {
 .admin-confirm-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(6, 12, 22, 0.67);
+  background: rgba(18, 15, 15, 0.67);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
@@ -1591,7 +1591,7 @@ textarea:focus-visible {
 .admin-confirm-card h2 {
   margin: 4px 0 0;
   color: var(--navy-deep);
-  font-family: "Bebas Neue", sans-serif;
+  font-family: "Big Shoulders Display", sans-serif;
   font-size: 2.6rem;
   font-weight: 400;
   line-height: 1;
@@ -1628,7 +1628,7 @@ textarea:focus-visible {
   padding: 14px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #f8f9fb;
+  background: #f9f7f7;
 }
 
 .booking-detail-item span,
@@ -1677,7 +1677,7 @@ textarea:focus-visible {
   gap: 13px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #f8f9fb;
+  background: #f9f7f7;
   color: var(--navy-deep);
   text-align: left;
 }
@@ -2141,7 +2141,7 @@ textarea:focus-visible {
   align-items: center;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: linear-gradient(135deg, #f8f9fb, #eef2f6);
+  background: linear-gradient(135deg, #f9f7f7, #f3eded);
 }
 
 .payment-booking-summary span,
@@ -2178,7 +2178,7 @@ textarea:focus-visible {
   gap: 4px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #eef1f5;
+  background: #f2ecec;
 }
 
 .payment-mode-button {
@@ -2196,7 +2196,7 @@ textarea:focus-visible {
 .payment-mode-button.is-active {
   background: var(--white);
   color: var(--navy-deep);
-  box-shadow: 0 5px 14px rgba(13, 23, 40, 0.08);
+  box-shadow: 0 5px 14px rgba(18, 15, 15, 0.08);
 }
 
 .payment-panel {
@@ -2229,9 +2229,9 @@ textarea:focus-visible {
 
 .payment-option.is-selected {
   border-color: var(--navy);
-  background: #edf1f6;
+  background: #f2ebeb;
   box-shadow:
-    0 0 0 2px rgba(34, 51, 79, 0.08),
+    0 0 0 2px rgba(22, 17, 17, 0.08),
     var(--shadow-sm);
 }
 
@@ -2242,9 +2242,9 @@ textarea:focus-visible {
 .payment-cash-box {
   margin-top: 14px;
   padding: 15px;
-  border: 1px solid rgba(34, 51, 79, 0.14);
+  border: 1px solid rgba(22, 17, 17, 0.14);
   border-radius: 13px;
-  background: #f8f9fb;
+  background: #f9f7f7;
 }
 
 .payment-cash-box > label {
@@ -2260,14 +2260,14 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   overflow: hidden;
-  border: 1px solid #c8d1dc;
+  border: 1px solid #d4c6c4;
   border-radius: 11px;
   background: var(--white);
 }
 
 .payment-money-input:focus-within {
   border-color: var(--navy);
-  box-shadow: 0 0 0 3px rgba(34, 51, 79, 0.1);
+  box-shadow: 0 0 0 3px rgba(22, 17, 17, 0.1);
 }
 
 .payment-money-input > span {
@@ -2441,7 +2441,7 @@ textarea:focus-visible {
 }
 
 
-/* GNG ADMIN TRANSPARENT WORDMARK — login and header only.
+/* FLABARBER ADMIN TRANSPARENT WORDMARK — login and header only.
    Reuse the public site's existing transparent SVG. No decorative tile
    behind either logo and no changes to portfolio or business logos. */
 .admin-page .login-logo-box {

@@ -18,11 +18,11 @@ const serviceLinks = Array.from(
   document.querySelectorAll("[data-service-link]")
 );
 
-const WHATSAPP_NUMBER = "5561994075539";
+const WHATSAPP_NUMBER = "5500900000000";
 const SUPABASE_URL =
-  "https://ueqfokfnjsjgocotvdae.supabase.co";
+  "https://demo.invalid";
 const SUPABASE_PUBLISHABLE_KEY =
-  "sb_publishable_YqWCSylIzOdQcxuJFpE9dQ_3mVV4oji";
+  "demo";
 
 const BUSINESS_TIMEZONE =
   "America/Sao_Paulo";
@@ -665,7 +665,7 @@ function setupMobileServices() {
 function injectDynamicStyles() {
   if (
     document.getElementById(
-      "gng-dynamic-styles"
+      "flabarber-dynamic-styles"
     )
   ) {
     return;
@@ -677,7 +677,7 @@ function injectDynamicStyles() {
     );
 
   style.id =
-    "gng-dynamic-styles";
+    "flabarber-dynamic-styles";
 
   style.textContent = `
     .booking-customer-grid {
@@ -701,7 +701,7 @@ function injectDynamicStyles() {
       width: 100%;
       min-height: 58px;
       padding: 0 16px;
-      border: 1px solid #c8d1dc;
+      border: 1px solid #d4c6c4;
       border-radius: 14px;
       background: var(--white);
       color: var(--navy-deep);
@@ -710,7 +710,7 @@ function injectDynamicStyles() {
     }
 
     .booking-input:focus-visible {
-      outline: 4px solid rgba(34, 51, 79, .20);
+      outline: 4px solid rgba(22, 17, 17, .20);
       outline-offset: 3px;
       border-color: var(--navy);
     }
@@ -725,8 +725,8 @@ function injectDynamicStyles() {
     .booking-day:disabled {
       opacity: .48;
       cursor: not-allowed;
-      background: #e5e8ec;
-      border-color: #d5d9df;
+      background: #e9e4e4;
+      border-color: #dad3d2;
       box-shadow: none;
       transform: none;
     }
@@ -810,25 +810,19 @@ function injectDynamicStyles() {
         border:
           1px solid
           rgba(
-            34,
-            51,
-            79,
+            22, 17, 17,
             .13
           );
         border-radius: 19px;
         background:
           rgba(
-            248,
-            249,
-            251,
+            249, 247, 247,
             .96
           );
         box-shadow:
           0 16px 40px
           rgba(
-            13,
-            23,
-            40,
+            18, 15, 15,
             .22
           );
         -webkit-backdrop-filter:
@@ -850,7 +844,7 @@ function injectDynamicStyles() {
         flex-direction: column;
         gap: 2px;
         border-radius: 13px;
-        color: #697688;
+        color: #796865;
         font-size: .61rem;
         font-weight: 800;
         line-height: 1;
@@ -864,7 +858,7 @@ function injectDynamicStyles() {
         place-items: center;
         color: currentColor;
         font-family:
-          "Bebas Neue",
+          "Big Shoulders Display",
           sans-serif;
         font-size: .95rem;
         letter-spacing: .02em;
@@ -872,7 +866,7 @@ function injectDynamicStyles() {
 
       .mobile-app-nav
       a.is-active:not(.is-primary) {
-        background: #e7ebf1;
+        background: #ece5e4;
         color: var(--navy-deep);
       }
 
@@ -887,9 +881,7 @@ function injectDynamicStyles() {
         box-shadow:
           0 8px 20px
           rgba(
-            13,
-            23,
-            40,
+            18, 15, 15,
             .22
           );
       }
@@ -899,9 +891,7 @@ function injectDynamicStyles() {
         box-shadow:
           0 8px 22px
           rgba(
-            13,
-            23,
-            40,
+            18, 15, 15,
             .32
           );
       }
@@ -953,17 +943,13 @@ function injectDynamicStyles() {
       .booking-step.is-mobile-current {
         border-color:
           rgba(
-            34,
-            51,
-            79,
+            22, 17, 17,
             .28
           );
         box-shadow:
           0 10px 30px
           rgba(
-            13,
-            23,
-            40,
+            18, 15, 15,
             .10
           );
       }
@@ -979,7 +965,7 @@ function injectDynamicStyles() {
 
       .booking-step.is-mobile-complete
       .mobile-step-selection {
-        color: #657386;
+        color: #766462;
       }
 
       .booking-step.is-mobile-complete
@@ -1090,7 +1076,7 @@ function createMobileBottomNav() {
       href="#assinaturas"
       data-mobile-nav="assinaturas"
     >
-      <span>GNG</span>
+      <span>&#9733;</span>
       <span>Planos</span>
     </a>
 
@@ -1098,7 +1084,7 @@ function createMobileBottomNav() {
       href="#localizacao"
       data-mobile-nav="localizacao"
     >
-      <span>DF</span>
+      <span>&#8982;</span>
       <span>Local</span>
     </a>
   `;
@@ -1447,7 +1433,7 @@ function formatWeekday(
   date
 ) {
   return new Intl.DateTimeFormat(
-    (window.GNG_I18N?.getLocale?.() || "pt-BR"),
+    (window.FLABARBER_I18N?.getLocale?.() || "pt-BR"),
     {
       weekday:
         "short",
@@ -1469,7 +1455,7 @@ function formatMonth(
   date
 ) {
   return new Intl.DateTimeFormat(
-    (window.GNG_I18N?.getLocale?.() || "pt-BR"),
+    (window.FLABARBER_I18N?.getLocale?.() || "pt-BR"),
     {
       month:
         "short",
@@ -1491,7 +1477,7 @@ function formatFullDate(
   date
 ) {
   return new Intl.DateTimeFormat(
-    (window.GNG_I18N?.getLocale?.() || "pt-BR"),
+    (window.FLABARBER_I18N?.getLocale?.() || "pt-BR"),
     {
       weekday:
         "long",
@@ -1517,7 +1503,7 @@ function formatShortDate(
   date
 ) {
   return new Intl.DateTimeFormat(
-    (window.GNG_I18N?.getLocale?.() || "pt-BR"),
+    (window.FLABARBER_I18N?.getLocale?.() || "pt-BR"),
     {
       day:
         "2-digit",
@@ -1628,7 +1614,7 @@ function normalizeDatabaseTime(
 
 function getRuntimeSchedule() {
   const runtime =
-    window.GNG_RUNTIME_CONFIG ||
+    window.FLABARBER_RUNTIME_CONFIG ||
     {};
 
   const openTime =
@@ -2174,7 +2160,7 @@ function createCustomerStep(
           maxlength="16"
           inputmode="tel"
           autocomplete="tel"
-          placeholder="(61) 99999-9999"
+          placeholder="(00) 00000-0000"
         >
 
       </div>
@@ -4141,7 +4127,7 @@ function buildWhatsappMessage() {
     );
 
   return (
-    "Olá, GNG Barbearia!\n\n" +
+    "Olá, FlaBarber!\n\n" +
 
     "Sou *" +
     customerName +
@@ -4167,9 +4153,9 @@ function buildWhatsappUrlFromMessage(
   message
 ) {
   const runtimeWhatsapp =
-    window.GNG_RUNTIME_CONFIG &&
-    window.GNG_RUNTIME_CONFIG.whatsapp_digits
-      ? window.GNG_RUNTIME_CONFIG.whatsapp_digits
+    window.FLABARBER_RUNTIME_CONFIG &&
+    window.FLABARBER_RUNTIME_CONFIG.whatsapp_digits
+      ? window.FLABARBER_RUNTIME_CONFIG.whatsapp_digits
       : WHATSAPP_NUMBER;
 
   return buildWhatsappUrl(
@@ -4202,7 +4188,7 @@ function prepareWhatsappWindow() {
         "font-family:Arial,sans-serif;" +
         "padding:40px;" +
         "text-align:center;" +
-        "color:#17243a" +
+        "color:#120f0f" +
         '">' +
         "<strong>Aguarde...</strong>" +
         "<p>" +
@@ -4367,8 +4353,8 @@ async function submitBooking() {
     bookingCreated = true;
     // Optional browser-only contact storage must never interrupt a confirmed booking.
     try {
-      if (typeof window !== "undefined" && window.GNG_CUSTOMER_MEMORY) {
-        window.GNG_CUSTOMER_MEMORY.saveAfterSuccess(customerName, customerPhone);
+      if (typeof window !== "undefined" && window.FLABARBER_CUSTOMER_MEMORY) {
+        window.FLABARBER_CUSTOMER_MEMORY.saveAfterSuccess(customerName, customerPhone);
       }
     } catch (memoryError) {
       console.warn("Dados locais não puderam ser lembrados:", memoryError);
@@ -4483,7 +4469,7 @@ async function setupBooking() {
   }
 
   setupServiceLinks();
-  window.addEventListener("gng:locale-changed", function () {
+  window.addEventListener("flabarber:locale-changed", function () {
     if (availabilityState === "ready") renderDays();
     updateServiceSummary();
     updateBarberSummary();

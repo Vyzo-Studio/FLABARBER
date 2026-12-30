@@ -510,7 +510,7 @@
   function createToastContainer() {
     let container =
       document.getElementById(
-        "gng-notification-container"
+        "flabarber-notification-container"
       );
 
     if (container) {
@@ -523,7 +523,7 @@
       );
 
     container.id =
-      "gng-notification-container";
+      "flabarber-notification-container";
 
     Object.assign(
       container.style,
@@ -605,19 +605,19 @@
           "18px 48px 18px 20px",
 
         border:
-          "1px solid rgba(34, 51, 79, 0.16)",
+          "1px solid rgba(22, 17, 17, 0.16)",
 
         borderRadius:
           "15px",
 
         background:
-          "var(--gng-toast-bg, #ffffff)",
+          "var(--flabarber-toast-bg, #ffffff)",
 
         color:
-          "var(--gng-toast-text, #17243a)",
+          "var(--flabarber-toast-text, #120f0f)",
 
         boxShadow:
-          "0 22px 60px rgba(13, 23, 40, 0.22)",
+          "0 22px 60px rgba(18, 15, 15, 0.22)",
 
         fontFamily:
           "Inter, Arial, sans-serif",
@@ -648,14 +648,14 @@
             top:0;
             bottom:0;
             width:5px;
-            background:#d97717;
+            background:#de1526;
           "
         ></div>
 
         <span
           style="
             display:block;
-            color:var(--gng-toast-label, #b75e0d);
+            color:var(--flabarber-toast-label, #b91220);
             font-size:11px;
             font-weight:800;
             letter-spacing:.08em;
@@ -673,7 +673,7 @@
           style="
             display:block;
             margin-top:5px;
-            color:var(--gng-toast-title, #0d1728);
+            color:var(--flabarber-toast-title, #120f0f);
             font-size:16px;
             font-weight:800;
           "
@@ -687,7 +687,7 @@
           style="
             display:block;
             margin-top:3px;
-            color:var(--gng-toast-service, #354b6e);
+            color:var(--flabarber-toast-service, #a80e1c);
             font-size:13px;
             font-weight:700;
           "
@@ -701,7 +701,7 @@
           style="
             display:block;
             margin-top:7px;
-            color:var(--gng-toast-muted, #657287);
+            color:var(--flabarber-toast-muted, #766361);
             font-size:12px;
             font-weight:600;
           "
@@ -757,10 +757,10 @@
           "8px",
 
         background:
-          "var(--gng-toast-close-bg, #edf1f5)",
+          "var(--flabarber-toast-close-bg, #f2ecec)",
 
         color:
-          "var(--gng-toast-close-text, #17243a)",
+          "var(--flabarber-toast-close-text, #120f0f)",
 
         fontSize:
           "18px",
@@ -920,7 +920,7 @@
     try {
       const notification =
         new Notification(
-          "Novo agendamento | GNG",
+          "Novo agendamento | FLABARBER",
           {
             body:
               customer +
@@ -932,13 +932,13 @@
               time,
 
             icon:
-              "assets/logo-gng.jpg",
+              "assets/logo-flabarber.png",
 
             badge:
-              "assets/logo-gng.jpg",
+              "assets/logo-flabarber.png",
 
             tag:
-              "gng-booking-" +
+              "flabarber-booking-" +
               booking.id,
 
             renotify:
@@ -983,8 +983,8 @@
       count > 1
         ? "🔔 " +
           count +
-          " novos agendamentos | GNG"
-        : "🔔 Novo agendamento | GNG";
+          " novos agendamentos | FLABARBER"
+        : "🔔 Novo agendamento | FLABARBER";
 
     state.titleTimeout =
       window.setTimeout(

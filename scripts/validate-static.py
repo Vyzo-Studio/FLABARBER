@@ -5,7 +5,6 @@ from pathlib import Path
 import re
 import sys
 import tinycss2
-from pglast import parse_sql
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
@@ -72,20 +71,12 @@ def validate_css(file):
     inspect_rules(tinycss2.parse_stylesheet(src,skip_whitespace=True,skip_comments=True),file)
     print(f"{file.name}: CSS parse checked, {len(src)} characters")
 
-def validate_sql(file):
-    text=file.read_text(encoding="utf-8")
-    try:parse_sql(text)
-    except Exception as ex:errors.append(f"{file.name}: PostgreSQL syntax error: {ex}")
-    print(f"{file.name}: PostgreSQL AST checked")
-
 for file in (ROOT/"index.html",ROOT/"admin.html",ROOT/"privacidade.html",ROOT/"termos.html"):
     validate_html(file)
 for file in sorted(ROOT.glob("*.css")):
     validate_css(file)
-for file in sorted((ROOT/"supabase/migrations").glob("*.sql")):
-    validate_sql(file)
 if errors:
     print("\nFAILED STATIC CHECKS")
     for err in errors:print(" - "+err)
     sys.exit(1)
-print("PASS: HTML references, accessibility landmarks, CSS syntax and PostgreSQL parser")
+print("PASS: HTML references, accessibility landmarks, and CSS syntax")

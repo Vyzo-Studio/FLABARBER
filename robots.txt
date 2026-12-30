@@ -1,4 +1,3 @@
 User-agent: *
-Allow: /Veltro_portifolio/
-Disallow: /Veltro_portifolio/admin.html
-Sitemap: https://vyzo-studio.github.io/Veltro_portifolio/sitemap.xml
+Allow: /
+Sitemap: https://vyzo-studio.github.io/flabarber/sitemap.xml

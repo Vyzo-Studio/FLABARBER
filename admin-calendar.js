@@ -1,6 +1,6 @@
 (function () {
-  if (window.GNG_ADMIN_CALENDAR_INSTALLED) return;
-  window.GNG_ADMIN_CALENDAR_INSTALLED = true;
+  if (window.FLABARBER_ADMIN_CALENDAR_INSTALLED) return;
+  window.FLABARBER_ADMIN_CALENDAR_INSTALLED = true;
 
   const MONTHS = [
     "JANEIRO",
@@ -100,12 +100,12 @@
   }
 
   function injectStyles() {
-    if (document.getElementById("gng-admin-calendar-styles")) return;
+    if (document.getElementById("flabarber-admin-calendar-styles")) return;
 
     const style = document.createElement("style");
-    style.id = "gng-admin-calendar-styles";
+    style.id = "flabarber-admin-calendar-styles";
     style.textContent = `
-      .gng-calendar-source{
+      .flabarber-calendar-source{
         position:absolute!important;
         width:1px!important;
         height:1px!important;
@@ -119,7 +119,7 @@
         pointer-events:none!important
       }
 
-      .gng-calendar-trigger{
+      .flabarber-calendar-trigger{
         width:100%;
         min-height:46px;
         padding:0 13px;
@@ -127,104 +127,104 @@
         align-items:center;
         justify-content:space-between;
         gap:10px;
-        border:1px solid #cbd3de;
+        border:1px solid #d6c9c7;
         border-radius:10px;
-        background:#fff;
-        color:#17243a;
+        background:#ffffff;
+        color:#120f0f;
         text-align:left;
         font-size:.86rem;
         font-weight:700;
         cursor:pointer
       }
 
-      .gng-calendar-trigger::after{
+      .flabarber-calendar-trigger::after{
         content:"CAL";
         flex:0 0 auto;
         padding:4px 7px;
         border-radius:999px;
-        background:#edf1f5;
-        color:#526078;
-        font-family:"Bebas Neue",sans-serif;
+        background:#f2ecec;
+        color:#64504d;
+        font-family:"Big Shoulders Display",sans-serif;
         font-size:.7rem;
         letter-spacing:.06em
       }
 
-      .gng-calendar-trigger:focus-visible{
-        outline:3px solid rgba(34,51,79,.18);
+      .flabarber-calendar-trigger:focus-visible{
+        outline:3px solid rgba(22, 17, 17,.18);
         outline-offset:2px;
-        border-color:#22334f
+        border-color:#161111
       }
 
-      .gng-calendar-popover{
+      .flabarber-calendar-popover{
         position:fixed;
         z-index:4000;
         width:min(360px,calc(100vw - 24px));
         padding:14px;
-        border:1px solid rgba(34,51,79,.14);
+        border:1px solid rgba(22, 17, 17,.14);
         border-radius:18px;
-        background:#fff;
-        color:#17243a;
-        box-shadow:0 24px 60px rgba(13,23,40,.2)
+        background:#ffffff;
+        color:#120f0f;
+        box-shadow:0 24px 60px rgba(18, 15, 15,.2)
       }
 
-      .gng-calendar-head{
+      .flabarber-calendar-head{
         display:grid;
         grid-template-columns:42px 1fr 42px;
         gap:8px;
         align-items:center
       }
 
-      .gng-calendar-title{
+      .flabarber-calendar-title{
         text-align:center;
-        color:#17243a;
-        font-family:"Bebas Neue",sans-serif;
+        color:#120f0f;
+        font-family:"Big Shoulders Display",sans-serif;
         font-size:1.35rem;
         letter-spacing:.04em
       }
 
-      .gng-calendar-nav{
+      .flabarber-calendar-nav{
         width:42px;
         height:42px;
         display:grid;
         place-items:center;
-        border:1px solid rgba(34,51,79,.13);
+        border:1px solid rgba(22, 17, 17,.13);
         border-radius:11px;
-        background:#f4f6f8;
-        color:#22334f;
+        background:#f6f3f2;
+        color:#161111;
         font-size:1.05rem;
         font-weight:900;
         cursor:pointer
       }
 
-      .gng-calendar-weekdays,
-      .gng-calendar-grid{
+      .flabarber-calendar-weekdays,
+      .flabarber-calendar-grid{
         display:grid;
         grid-template-columns:repeat(6,minmax(0,1fr));
         gap:5px
       }
 
-      .gng-calendar-weekdays{
+      .flabarber-calendar-weekdays{
         margin-top:12px
       }
 
-      .gng-calendar-weekdays span{
+      .flabarber-calendar-weekdays span{
         padding:5px 0;
-        color:#7a8798;
+        color:#8b7775;
         text-align:center;
         font-size:.58rem;
         font-weight:800;
         letter-spacing:.06em
       }
 
-      .gng-calendar-grid{
+      .flabarber-calendar-grid{
         margin-top:2px
       }
 
-      .gng-calendar-blank{
+      .flabarber-calendar-blank{
         min-height:42px
       }
 
-      .gng-calendar-day{
+      .flabarber-calendar-day{
         min-width:0;
         min-height:42px;
         padding:0;
@@ -232,100 +232,100 @@
         place-items:center;
         border:1px solid transparent;
         border-radius:10px;
-        background:#f6f8fa;
-        color:#22334f;
+        background:#f8f5f5;
+        color:#161111;
         font-size:.78rem;
         font-weight:800;
         cursor:pointer
       }
 
-      .gng-calendar-day:hover{
-        border-color:#8da0ba;
-        background:#edf1f5
+      .flabarber-calendar-day:hover{
+        border-color:#a58682;
+        background:#f2ecec
       }
 
-      .gng-calendar-day.is-today{
-        border-color:#d97717;
-        color:#b45e0f
+      .flabarber-calendar-day.is-today{
+        border-color:#de1526;
+        color:#b91220
       }
 
-      .gng-calendar-day.is-selected{
-        border-color:#22334f;
-        background:#22334f;
-        color:#fff;
-        box-shadow:0 7px 16px rgba(34,51,79,.18)
+      .flabarber-calendar-day.is-selected{
+        border-color:#161111;
+        background:#161111;
+        color:#ffffff;
+        box-shadow:0 7px 16px rgba(22, 17, 17,.18)
       }
 
-      .gng-calendar-footer{
+      .flabarber-calendar-footer{
         margin-top:12px;
         display:flex;
         justify-content:space-between;
         gap:8px
       }
 
-      .gng-calendar-footer button{
+      .flabarber-calendar-footer button{
         min-height:38px;
         padding:0 12px;
-        border:1px solid rgba(34,51,79,.14);
+        border:1px solid rgba(22, 17, 17,.14);
         border-radius:10px;
-        background:#f4f6f8;
-        color:#22334f;
+        background:#f6f3f2;
+        color:#161111;
         font-size:.67rem;
         font-weight:800;
         cursor:pointer
       }
 
-      .gng-calendar-footer button:last-child{
-        background:#22334f;
-        color:#fff
+      .flabarber-calendar-footer button:last-child{
+        background:#161111;
+        color:#ffffff
       }
 
-      html[data-theme="dark"] .gng-calendar-trigger,
-      html[data-theme="dark"] .gng-calendar-popover{
-        border-color:rgba(224,234,247,.14);
-        background:#1d304c;
-        color:#eef3fa
+      html[data-theme="dark"] .flabarber-calendar-trigger,
+      html[data-theme="dark"] .flabarber-calendar-popover{
+        border-color:rgba(232, 221, 220,.14);
+        background:#120f0f;
+        color:#f2ecec
       }
 
-      html[data-theme="dark"] .gng-calendar-trigger::after{
-        background:#2d466c;
-        color:#dce6f3
+      html[data-theme="dark"] .flabarber-calendar-trigger::after{
+        background:#a80e1c;
+        color:#e6d9d7
       }
 
-      html[data-theme="dark"] .gng-calendar-title{
-        color:#f4f7fb
+      html[data-theme="dark"] .flabarber-calendar-title{
+        color:#f7f3f2
       }
 
-      html[data-theme="dark"] .gng-calendar-nav,
-      html[data-theme="dark"] .gng-calendar-footer button,
-      html[data-theme="dark"] .gng-calendar-day{
-        border-color:rgba(224,234,247,.12);
-        background:#223956;
-        color:#dce6f3
+      html[data-theme="dark"] .flabarber-calendar-nav,
+      html[data-theme="dark"] .flabarber-calendar-footer button,
+      html[data-theme="dark"] .flabarber-calendar-day{
+        border-color:rgba(232, 221, 220,.12);
+        background:#161111;
+        color:#e6d9d7
       }
 
-      html[data-theme="dark"] .gng-calendar-day:hover{
-        background:#2b4568;
-        border-color:#6782a8
+      html[data-theme="dark"] .flabarber-calendar-day:hover{
+        background:#a80e1c;
+        border-color:#89635e
       }
 
-      html[data-theme="dark"] .gng-calendar-day.is-selected{
-        background:#5877a5;
-        color:#fff
+      html[data-theme="dark"] .flabarber-calendar-day.is-selected{
+        background:#bc1422;
+        color:#ffffff
       }
 
-      html[data-theme="dark"] .gng-calendar-day.is-today{
-        border-color:#d97717;
-        color:#ffc07d
+      html[data-theme="dark"] .flabarber-calendar-day.is-today{
+        border-color:#de1526;
+        color:#f27d86
       }
 
-      html[data-theme="dark"] .gng-calendar-footer button:last-child{
-        background:#45638e;
-        color:#fff
+      html[data-theme="dark"] .flabarber-calendar-footer button:last-child{
+        background:#99111c;
+        color:#ffffff
       }
 
       @media(max-width:620px){
-        .gng-calendar-popover{
+        .flabarber-calendar-popover{
           left:12px!important;
           right:12px!important;
           bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;
@@ -333,8 +333,8 @@
           width:auto
         }
 
-        .gng-calendar-day,
-        .gng-calendar-blank{
+        .flabarber-calendar-day,
+        .flabarber-calendar-blank{
           min-height:44px
         }
       }
@@ -344,35 +344,35 @@
   }
 
   function createPopover() {
-    let popover = document.getElementById("gng-calendar-popover");
+    let popover = document.getElementById("flabarber-calendar-popover");
     if (popover) return popover;
 
     popover = document.createElement("div");
-    popover.id = "gng-calendar-popover";
-    popover.className = "gng-calendar-popover";
+    popover.id = "flabarber-calendar-popover";
+    popover.className = "flabarber-calendar-popover";
     popover.hidden = true;
     popover.setAttribute("role", "dialog");
     popover.setAttribute("aria-modal", "false");
     popover.setAttribute("aria-label", "Selecionar data");
 
     popover.innerHTML = `
-      <div class="gng-calendar-head">
-        <button class="gng-calendar-nav" type="button" data-calendar-nav="-1" aria-label="Mês anterior">‹</button>
-        <div class="gng-calendar-title" id="gng-calendar-title"></div>
-        <button class="gng-calendar-nav" type="button" data-calendar-nav="1" aria-label="Próximo mês">›</button>
+      <div class="flabarber-calendar-head">
+        <button class="flabarber-calendar-nav" type="button" data-calendar-nav="-1" aria-label="Mês anterior">‹</button>
+        <div class="flabarber-calendar-title" id="flabarber-calendar-title"></div>
+        <button class="flabarber-calendar-nav" type="button" data-calendar-nav="1" aria-label="Próximo mês">›</button>
       </div>
 
-      <div class="gng-calendar-weekdays">
+      <div class="flabarber-calendar-weekdays">
         ${WEEKDAYS.map(function (day) {
           return "<span>" + day + "</span>";
         }).join("")}
       </div>
 
-      <div class="gng-calendar-grid" id="gng-calendar-grid"></div>
+      <div class="flabarber-calendar-grid" id="flabarber-calendar-grid"></div>
 
-      <div class="gng-calendar-footer">
-        <button type="button" id="gng-calendar-today">HOJE</button>
-        <button type="button" id="gng-calendar-close">FECHAR</button>
+      <div class="flabarber-calendar-footer">
+        <button type="button" id="flabarber-calendar-today">HOJE</button>
+        <button type="button" id="flabarber-calendar-close">FECHAR</button>
       </div>
     `;
 
@@ -406,7 +406,7 @@
     });
 
     popover
-      .querySelector("#gng-calendar-today")
+      .querySelector("#flabarber-calendar-today")
       .addEventListener("click", function () {
         if (!activeInput) return;
 
@@ -416,7 +416,7 @@
       });
 
     popover
-      .querySelector("#gng-calendar-close")
+      .querySelector("#flabarber-calendar-close")
       .addEventListener("click", closeCalendar);
 
     return popover;
@@ -456,8 +456,8 @@
     if (viewYear === null || viewMonth === null) return;
 
     const popover = createPopover();
-    const title = popover.querySelector("#gng-calendar-title");
-    const grid = popover.querySelector("#gng-calendar-grid");
+    const title = popover.querySelector("#flabarber-calendar-title");
+    const grid = popover.querySelector("#flabarber-calendar-grid");
     const selectedKey = activeInput ? activeInput.value : "";
     const todayKey = dateToKey(new Date());
 
@@ -490,7 +490,7 @@
 
       for (let i = 0; i < blankCount; i += 1) {
         const blank = document.createElement("span");
-        blank.className = "gng-calendar-blank";
+        blank.className = "flabarber-calendar-blank";
         grid.appendChild(blank);
       }
     }
@@ -506,7 +506,7 @@
       const button = document.createElement("button");
 
       button.type = "button";
-      button.className = "gng-calendar-day";
+      button.className = "flabarber-calendar-day";
       button.dataset.calendarDate = key;
       button.textContent = String(day);
 
@@ -565,7 +565,7 @@
   }
 
   function closeCalendar() {
-    const popover = document.getElementById("gng-calendar-popover");
+    const popover = document.getElementById("flabarber-calendar-popover");
 
     if (popover) {
       popover.hidden = true;
@@ -578,19 +578,19 @@
   function enhanceInput(input) {
     if (
       !input ||
-      input.dataset.gngCalendarEnhanced === "true"
+      input.dataset.flabarberCalendarEnhanced === "true"
     ) {
       return;
     }
 
     if (!input.id) {
       input.id =
-        "gng-calendar-source-" +
+        "flabarber-calendar-source-" +
         Math.random().toString(36).slice(2);
     }
 
-    input.dataset.gngCalendarEnhanced = "true";
-    input.classList.add("gng-calendar-source");
+    input.dataset.flabarberCalendarEnhanced = "true";
+    input.classList.add("flabarber-calendar-source");
     input.removeAttribute("min");
     input.removeAttribute("max");
     input.setAttribute("aria-hidden", "true");
@@ -608,7 +608,7 @@
 
     const trigger = document.createElement("button");
     trigger.type = "button";
-    trigger.className = "gng-calendar-trigger";
+    trigger.className = "flabarber-calendar-trigger";
     trigger.dataset.calendarFor = input.id;
     trigger.textContent = formatTriggerValue(input.value);
     trigger.setAttribute(
@@ -657,7 +657,7 @@
 
   function syncTriggers() {
     document
-      .querySelectorAll(".gng-calendar-trigger[data-calendar-for]")
+      .querySelectorAll(".flabarber-calendar-trigger[data-calendar-for]")
       .forEach(function (trigger) {
         const input = document.getElementById(trigger.dataset.calendarFor);
         if (!input) return;
@@ -682,7 +682,7 @@
     syncTimer = window.setInterval(syncTriggers, 500);
 
     document.addEventListener("click", function (event) {
-      const popover = document.getElementById("gng-calendar-popover");
+      const popover = document.getElementById("flabarber-calendar-popover");
 
       if (
         !popover ||

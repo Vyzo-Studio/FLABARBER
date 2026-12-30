@@ -1,6 +1,6 @@
 (function () {
-  if (window.GNG_BARBERS_ENHANCEMENT_INSTALLED) return;
-  window.GNG_BARBERS_ENHANCEMENT_INSTALLED = true;
+  if (window.FLABARBER_BARBERS_ENHANCEMENT_INSTALLED) return;
+  window.FLABARBER_BARBERS_ENHANCEMENT_INSTALLED = true;
 
   let barbers = [];
   let manualBarber = null;
@@ -152,7 +152,7 @@
       label.dataset.barberLabel = "true";
       label.textContent = "Barbeiro: " + (booking.barber_name || "Não definido");
       label.style.fontWeight = "700";
-      label.style.color = "#22334f";
+      label.style.color = "#161111";
       serviceArea.appendChild(label);
     });
   }
@@ -354,7 +354,7 @@
     const statusSelect = document.getElementById("manual-booking-state");
     const paymentSelect = document.getElementById("manual-payment-method");
     const markCompleted = statusSelect ? statusSelect.value === "completed" : false;
-    const finance = window.GNG_MANUAL_PAYMENTS && window.GNG_MANUAL_PAYMENTS.collect();
+    const finance = window.FLABARBER_MANUAL_PAYMENTS && window.FLABARBER_MANUAL_PAYMENTS.collect();
     if (!finance || finance.error) {
       setMessage(
         manualBookingMessage,
@@ -419,7 +419,7 @@
         name, phoneDigits, service, barberId, date, time, markCompleted,
         finance.payments, finance.cashReceivedCents, finance.paymentDate
       ]);
-      requestId = window.GNG_MANUAL_PAYMENTS.requestId(fingerprint);
+      requestId = window.FLABARBER_MANUAL_PAYMENTS.requestId(fingerprint);
     } catch (error) {
       setMessage(manualBookingMessage, error.message, "error");
       return;
@@ -461,7 +461,7 @@
 
       if (statusSelect) statusSelect.value = "scheduled";
       if (paymentSelect) paymentSelect.value = "";
-      if (window.GNG_MANUAL_PAYMENTS) window.GNG_MANUAL_PAYMENTS.reset();
+      if (window.FLABARBER_MANUAL_PAYMENTS) window.FLABARBER_MANUAL_PAYMENTS.reset();
 
       state.selectedDate = date;
       if (adminDateFilter) adminDateFilter.value = date;

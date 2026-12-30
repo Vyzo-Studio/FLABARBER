@@ -1,8 +1,8 @@
 (function () {
-  if (window.GNG_THEME_INSTALLED) return;
-  window.GNG_THEME_INSTALLED = true;
+  if (window.FLABARBER_THEME_INSTALLED) return;
+  window.FLABARBER_THEME_INSTALLED = true;
 
-  const STORAGE_KEY = "gng-theme";
+  const STORAGE_KEY = "flabarber-theme";
   const root = document.documentElement;
 
   function readStoredTheme() {
@@ -24,7 +24,7 @@
   function updateThemeColor(theme) {
     const meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) return;
-    meta.setAttribute("content", theme === "dark" ? "#17243a" : "#f4f1eb");
+    meta.setAttribute("content", theme === "dark" ? "#120f0f" : "#f3f1ee");
   }
 
   function getTheme() {
@@ -32,7 +32,7 @@
   }
 
   function updateButton() {
-    const button = document.getElementById("gng-theme-toggle");
+    const button = document.getElementById("flabarber-theme-toggle");
     if (!button) return;
 
     const dark = getTheme() === "dark";
@@ -43,7 +43,7 @@
     );
     button.title = dark ? "Ativar tema claro" : "Ativar tema escuro";
 
-    const label = button.querySelector(".gng-theme-label");
+    const label = button.querySelector(".flabarber-theme-label");
     if (label) {
       label.textContent = dark ? "Tema claro" : "Tema escuro";
     }
@@ -53,9 +53,9 @@
     const next = theme === "dark" ? "dark" : "light";
 
     if (animate) {
-      root.classList.add("gng-theme-switching");
+      root.classList.add("flabarber-theme-switching");
       window.setTimeout(function () {
-        root.classList.remove("gng-theme-switching");
+        root.classList.remove("flabarber-theme-switching");
       }, 420);
     }
 
@@ -66,7 +66,7 @@
     updateButton();
 
     window.dispatchEvent(
-      new CustomEvent("gng:theme-change", {
+      new CustomEvent("flabarber:theme-change", {
         detail: { theme: next }
       })
     );
@@ -77,30 +77,30 @@
   }
 
   function createToggle() {
-    if (document.getElementById("gng-theme-toggle")) return;
+    if (document.getElementById("flabarber-theme-toggle")) return;
 
     if (
       document.getElementById("admin-login") ||
       document.getElementById("admin-dashboard")
     ) {
-      root.classList.add("gng-admin-context");
+      root.classList.add("flabarber-admin-context");
     }
 
     const button = document.createElement("button");
-    button.id = "gng-theme-toggle";
-    button.className = "gng-theme-toggle";
+    button.id = "flabarber-theme-toggle";
+    button.className = "flabarber-theme-toggle";
     button.type = "button";
     button.innerHTML = `
-      <span class="gng-theme-icon-wrap" aria-hidden="true">
-        <svg class="gng-theme-icon gng-theme-sun" viewBox="0 0 24 24">
+      <span class="flabarber-theme-icon-wrap" aria-hidden="true">
+        <svg class="flabarber-theme-icon flabarber-theme-sun" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="4"></circle>
           <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
         </svg>
-        <svg class="gng-theme-icon gng-theme-moon" viewBox="0 0 24 24">
+        <svg class="flabarber-theme-icon flabarber-theme-moon" viewBox="0 0 24 24">
           <path d="M20.2 15.3A8.7 8.7 0 0 1 8.7 3.8 9 9 0 1 0 20.2 15.3Z"></path>
         </svg>
       </span>
-      <span class="gng-theme-label">Tema escuro</span>
+      <span class="flabarber-theme-label">Tema escuro</span>
     `;
 
     button.addEventListener("click", toggleTheme);
@@ -119,7 +119,7 @@
     createToggle();
   }
 
-  window.GNG_THEME = {
+  window.FLABARBER_THEME = {
     get: getTheme,
     set: function (theme) {
       applyTheme(theme, true);

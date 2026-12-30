@@ -11,7 +11,7 @@ const functionSource=source.slice(start,end);
 const uploaded=[];
 const mockSupabase={
   storage:{from(bucket){
-    assert.equal(bucket,"gng-media");
+    assert.equal(bucket,"flabarber-media");
     return {
       async upload(filename,blob,opts){
         uploaded.push({filename,blob,opts});

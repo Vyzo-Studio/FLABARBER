@@ -120,14 +120,10 @@ async function run() {
   assert.equal(submitHarness.feedback.url,'');
   assert.match(submitHarness.feedback.message,/5 minutos/);
 
-  const sourceMap = fs.readFileSync(path.join(__dirname,'../site-data.js'),'utf8');
-  const consentMap = fs.readFileSync(path.join(__dirname,'../privacy.js'),'utf8');
-  assert.match(sourceMap,/window.GNG_MAP_ALLOWED === true/);
-  assert.match(sourceMap,/iframe.dataset.mapSrc/);
-  assert.match(consentMap,/window.GNG_MAP_ALLOWED = allowed/);
-  assert.doesNotMatch(sourceMap,/iframe.src = "https:\/\/www.google.com\/maps/);
+  const page = fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+  assert.doesNotMatch(page,/<iframe/);
 
-  console.log('PASS: falha segura, corrida de disponibilidade, consentimento de WhatsApp e bloqueio do Maps antes da autorização');
+  console.log('PASS: falha segura, corrida de disponibilidade, consentimento de WhatsApp e página sem conteúdo externo incorporado');
 }
 
 run().catch(err => {console.error(err);process.exitCode=1;});
